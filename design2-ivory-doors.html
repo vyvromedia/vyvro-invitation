@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){var q=location.search;if(!/[?&]auto=/.test(q)||parent===window)return;var pv=/auto=pv/.test(q),v0=pv?0:parseFloat((q.match(/vol=([\d.]+)/)||[])[1]);if(isNaN(v0))v0=.8;window.__vv=v0;var cx=[];
+try{var AN=AudioNode.prototype,oc=AN.connect;AN.connect=function(t){if(window.AudioDestinationNode&&t instanceof AudioDestinationNode){var c=t.context;if(!c.__m){c.__m=c.createGain();c.__m.gain.value=window.__vv;oc.call(c.__m,c.destination);cx.push(c)}var a=[].slice.call(arguments);a[0]=c.__m;return oc.apply(this,a)}return oc.apply(this,arguments)}}catch(e){}
+try{var P=HTMLMediaElement.prototype,d=Object.getOwnPropertyDescriptor(P,'volume');Object.defineProperty(P,'volume',{configurable:true,get:function(){return this.__v==null?d.get.call(this):this.__v},set:function(v){this.__v=v;d.set.call(this,Math.max(0,Math.min(1,v*window.__vv)))}})}catch(e){}
+function ap(){cx.forEach(function(c){try{c.__m.gain.value=window.__vv}catch(e){}});[].forEach.call(document.querySelectorAll('audio,video'),function(m){try{m.volume=m.__v==null?1:m.__v}catch(e){}})}
+addEventListener('message',function(e){var d=e.data;if(d&&d.vyv==='vol'){window.__vv=d.v;ap()}});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Of Rohan &amp; Aisha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6ec; --panel:#f3e9d4; --ink:#3a2a1d; --gold:#b8873f; --gold2:#8a6a36;
+  --line:rgba(138,106,54,.3);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#241a12; --panel:#2e2117; --ink:#f3e7d2; --gold:#d7ad6a; --gold2:#caa14b; --line:rgba(215,173,106,.3); }
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; font-family:'Cormorant Garamond',serif; color:var(--ink); background:var(--bg);
+  overflow-x:hidden; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body.lock{overflow:hidden;height:100svh;}
+.ts{font-family:'Tenor Sans',sans-serif;}
+
+/* ---------- DOORS GATE ---------- */
+#gate{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; background:var(--bg); padding-top:env(safe-area-inset-top,0px); }
+#gate.hidden{ visibility:hidden; pointer-events:none; }
+.doorwrap{ position:relative; width:min(84vw,340px); height:min(68vh,460px); cursor:pointer; }
+.door{ position:absolute; top:0; width:50%; height:100%; background:linear-gradient(160deg,var(--panel),var(--bg)); border:1px solid var(--gold); transition:transform 1.3s cubic-bezier(.76,0,.24,1); overflow:hidden; }
+.door::before{ content:""; position:absolute; inset:10px; border:1px solid var(--gold); opacity:.55; }
+.door.l{ left:0; border-radius:6px 0 0 6px; transform-origin:left; }
+.door.r{ right:0; border-radius:0 6px 6px 0; transform-origin:right; }
+#gate.opening .door.l{ transform:rotateY(96deg); }
+#gate.opening .door.r{ transform:rotateY(-96deg); }
+.vine{ position:absolute; width:60%; opacity:.5; }
+.door.l .vine{ left:14px; top:14px; }
+.door.r .vine{ right:14px; top:14px; transform:scaleX(-1); }
+.gate-title{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:2; pointer-events:none; }
+.gate-title .k{ font-size:12px; letter-spacing:.3em; color:var(--gold2); }
+.gate-title h1{ font-size:clamp(24px,6.4vw,32px); margin:8px 0 4px; font-weight:500; }
+.gate-title .tap{ margin-top:24px; font-size:11.5px; letter-spacing:.22em; color:var(--gold2); animation:bl 1.8s infinite; }
+@keyframes bl{50%{opacity:.35;}}
+
+/* ---------- CONTENT ---------- */
+main{ opacity:0; transition:opacity 1s ease; }
+main.show{ opacity:1; }
+.sec{ padding:60px 24px; max-width:480px; margin:auto; text-align:center; }
+.reveal{ opacity:0; transform:translateY(26px) scale(.98); transition:.9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+.band{ display:block; width:60px; height:1px; margin:20px auto; background:var(--gold); }
+
+.hero{ min-height:94svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 30px; position:relative; }
+.frame{ width:min(62vw,230px); aspect-ratio:3/4; border:1px solid var(--gold); border-radius:4px; margin-bottom:26px; display:flex; align-items:center; justify-content:center; background:linear-gradient(170deg,var(--panel),var(--bg)); position:relative; overflow:hidden; }
+.frame::before{ content:""; position:absolute; inset:9px; border:1px solid var(--gold); opacity:.5; }
+.frame svg{ width:46%; opacity:.85; }
+.k{ font-size:12.5px; letter-spacing:.3em; color:var(--gold2); }
+.nm{ font-size:clamp(38px,11.5vw,54px); font-weight:500; line-height:1.15; margin:10px 0 0; }
+.sub{ font-size:17px; margin-top:14px; line-height:1.8; max-width:300px; }
+.save{ margin-top:22px; font-size:15px; letter-spacing:.14em; }
+.save b{ color:var(--gold2); }
+
+.cd{ display:flex; justify-content:center; gap:10px; }
+.tile{ width:62px; padding:14px 0; border:1px solid var(--gold); border-radius:4px; }
+.tile b{ display:block; font-size:28px; font-weight:500; color:var(--gold2); }
+.tile span{ font-size:10.5px; letter-spacing:.1em; }
+
+.ev{ text-align:left; border:1px solid var(--gold); border-radius:6px; padding:18px 20px; margin-bottom:16px; }
+.ev h3{ margin:0 0 6px; font-size:21px; font-weight:500; color:var(--gold2); }
+.ev p{ margin:2px 0; font-size:15px; line-height:1.6; }
+.ev a{ display:inline-block; margin-top:10px; font-size:12.5px; letter-spacing:.06em; color:var(--gold2); text-decoration:none; border-bottom:1px solid var(--gold2); }
+
+.venue-box{ border:1px solid var(--gold); border-radius:6px; padding:28px 20px; }
+.venue-box .place{ font-size:24px; font-weight:500; margin:6px 0; }
+.btn{ display:inline-block; margin-top:14px; padding:10px 22px; border-radius:30px; border:1px solid var(--gold); text-decoration:none; color:var(--ink); font-size:14px; }
+
+.fam p{ margin:4px 0; font-size:17px; }
+.fam .l{ font-size:11.5px; letter-spacing:.16em; color:var(--gold2); margin-top:20px; }
+footer{ padding:20px 24px 44px; text-align:center; font-size:13.5px; letter-spacing:.06em; opacity:.8; }
+</style>
+</head>
+<body class="lock">
+
+<div id="gate">
+  <div class="doorwrap" id="gt" role="button" tabindex="0" aria-label="open invitation">
+    <div class="door l"><svg class="vine" viewBox="0 0 60 200" fill="none"><path d="M10 0C10 40 40 40 40 80S10 120 10 160s30 40 30 40" stroke="#b8873f" stroke-width="1"/></svg></div>
+    <div class="door r"><svg class="vine" viewBox="0 0 60 200" fill="none"><path d="M10 0C10 40 40 40 40 80S10 120 10 160s30 40 30 40" stroke="#b8873f" stroke-width="1"/></svg></div>
+    <div class="gate-title">
+      <div class="k ts">YOU ARE INVITED</div>
+      <h1 class="ts">Rohan &amp; Aisha</h1>
+      <div class="tap ts">TAP TO OPEN</div>
+    </div>
+  </div>
+</div>
+
+<main id="app">
+  <section class="hero">
+    <div class="frame reveal" data-r><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C24 4 32 14 24 24C16 14 24 4 24 4Z" stroke="#b8873f"/><circle cx="24" cy="30" r="3" stroke="#b8873f"/></svg></div>
+    <div class="k ts reveal" data-r>THE WEDDING OF</div>
+    <div class="nm ts reveal" data-r>Rohan <span style="color:var(--gold2)">&amp;</span> Aisha</div>
+    <p class="sub reveal" data-r>Together with their families, request the honour of your presence as they begin their forever.</p>
+    <p class="save ts reveal" data-r>SAVE THE DATE — <b id="sd"></b></p>
+  </section>
+
+  <section class="sec"><div class="reveal" data-r>
+    <div class="k ts">COUNTING DOWN</div><span class="band"></span>
+    <div class="cd">
+      <div class="tile"><b id="c0">0</b><span>DAYS</span></div>
+      <div class="tile"><b id="c1">0</b><span>HRS</span></div>
+      <div class="tile"><b id="c2">0</b><span>MIN</span></div>
+      <div class="tile"><b id="c3">0</b><span>SEC</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="reveal" data-r>
+    <div class="k ts">SCHEDULE OF EVENTS</div><span class="band"></span>
+  </div><div id="tl"></div></section>
+
+  <section class="sec"><div class="reveal" data-r>
+    <div class="k ts">THE VENUE</div><span class="band"></span>
+    <div class="venue-box">
+      <p id="va" class="ts" style="font-size:15px;"></p>
+      <div class="place ts" id="vp"></div>
+      <a class="btn ts" id="mp" target="_blank" rel="noopener">GET DIRECTIONS</a>
+    </div>
+  </div></section>
+
+  <section class="sec fam"><div class="reveal" data-r>
+    <div class="k ts">HOSTED WITH LOVE BY</div><span class="band"></span>
+    <p id="pa"></p>
+    <p class="l ts">RSVP</p>
+    <a class="btn ts" id="rs" target="_blank" rel="noopener">MESSAGE US ON WHATSAPP</a>
+  </div></section>
+
+  <footer class="reveal" data-r>WITH LOVE, ROHAN &amp; AISHA — SEE YOU THERE</footer>
+</main>
+
+<script>
+const CLIENT={ groom:'Rohan', bride:'Aisha', date:'2027-03-21T19:00:00',
+  venueName:'The Ivory Terrace', venueAddr:'MG Road, Patna, Bihar — 800001',
+  map:'https://www.google.com/maps/search/?api=1&query=The+Ivory+Terrace+Patna',
+  parents:'Mr. Ramesh Kumar &amp; Mrs. Sita Devi', phone:'910000000000' };
+const EV=[["Mehndi","6:00 PM","Henna, music and an evening of colour."],
+  ["Sangeet","7:30 PM","An evening of dance, song and celebration."],
+  ["Wedding Ceremony","6:30 PM","Vows exchanged under the open sky."],
+  ["Reception","12:00 PM","A toast to the newlyweds, with family and friends."]];
+const $=id=>document.getElementById(id);
+const WED=new Date(CLIENT.date);
+const opt={month:'long',day:'numeric',year:'numeric'};
+$('sd').textContent=WED.toLocaleDateString('en-US',opt);
+document.title='The Wedding Of '+CLIENT.groom+' & '+CLIENT.bride;
+$('tl').innerHTML=EV.map((e,i)=>{
+  const d=new Date(+WED+(i-2)*864e5);
+  return '<div class="ev reveal" data-r><h3 class="ts">'+e[0]+'</h3><p>'+d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+' · '+e[1]+'</p><p>'+e[2]+'</p></div>';
+}).join('');
+$('va').textContent='AT'; $('vp').textContent=CLIENT.venueName+' — '+CLIENT.venueAddr;
+$('mp').href=CLIENT.map; $('pa').innerHTML=CLIENT.parents;
+$('rs').href='https://wa.me/'+CLIENT.phone;
+
+const gate=$('gate'), gt=$('gt'), app=$('app');
+function open(){ gate.classList.add('opening');
+  setTimeout(()=>{ gate.classList.add('hidden'); app.classList.add('show');
+    document.body.classList.remove('lock'); reveal(); tick(); },1250); }
+gt.addEventListener('click',open);
+gt.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')open();});
+
+function reveal(){
+  const items=document.querySelectorAll('[data-r]');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+  items.forEach(x=>io.observe(x));
+}
+function tick(){ setInterval(()=>{
+  let d=Math.max(0,WED-new Date());
+  [Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60].forEach((n,i)=>$('c'+i).textContent=n);
+},1000); }
+</script>
+<script>(function(){var q=location.search;if(!/[?&]auto=/.test(q)||parent===window)return;var pv=/auto=pv/.test(q),W=window,D=document;
+function openIt(){return (function(){
+var d=document,W=window;
+function fire(el,types){var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;types.forEach(function(t){var ev;try{ev=new (t.indexOf('pointer')==0?PointerEvent:MouseEvent)(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,view:W,pointerId:1,isPrimary:true,pointerType:'touch'})}catch(e){ev=new MouseEvent(t,{bubbles:true,clientX:x,clientY:y})}el.dispatchEvent(ev)})}
+function tap(el){fire(el,['pointerdown','mousedown','pointerup','mouseup','click']);try{el.click()}catch(e){}}
+function drag(el,dx,dy){var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,n=14;function f(t,i){var ev=new MouseEvent(t,{bubbles:true,clientX:x+dx*i/n,clientY:y+dy*i/n,view:W});el.dispatchEvent(ev);try{el.dispatchEvent(new PointerEvent(t.replace('mouse','pointer'),{bubbles:true,clientX:x+dx*i/n,clientY:y+dy*i/n,pointerId:1,isPrimary:true,pointerType:'mouse'}))}catch(e){}}
+f('mousedown',0);for(var i=1;i<=n;i++)f('mousemove',i);f('mouseup',n);W.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:x+dx,clientY:y+dy}))}
+function locked(){return d.body.classList.contains('lock')||getComputedStyle(d.body).overflow=='hidden'&&d.documentElement.scrollHeight<=innerHeight+4}
+var bt=d.getElementById('bellTap');if(bt){[0,600,1200].forEach(function(t){setTimeout(function(){bt.click()},t)});return 'bell'}
+var s=d.getElementById('skip');if(s){tap(s);return 'skip'}
+var ids=['#cardTap','#cover','#gate','#gt','#env','#envelope','.envelope','#seal','.seal','#open','.open','#gate','#cover','#tap','.tap','#start','#enter','#intro','#lifafa','#door','.door','#passport','.passport','#bell','#hold','#knob','#handle','#slider','.slide','#sk','#btn','.btn','button','a'];
+var step=0;function next(){if(!locked())return;var c;
+ try{c=d.querySelector(ids[step])}catch(e){}
+ if(c&&c.id!=='mb'&&c.id!=='back'&&c.id!=='order'&&(function(){var r=c.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(c).visibility!='hidden'})()){tap(c)}
+ step++;if(step<ids.length&&locked())setTimeout(next,260);else if(locked()){var e=d.elementFromPoint(innerWidth/2,innerHeight/2);if(e){tap(e);var p=e.parentElement;if(p)tap(p)} setTimeout(function(){if(locked()){var h=d.querySelector('#tab,.tab,#knob,#handle,#slider,.knob,.handle,.slider,[class*=slide],[id*=slide]')||d.elementFromPoint(innerWidth/2,innerHeight*.3);if(h)drag(h,0,Math.round(innerHeight*.6));if(locked()&&h)drag(h,Math.round(innerWidth*.6),0)}},500)}}
+var cnt=0,iv=setInterval(function(){var k=d.getElementById('sk')||d.getElementById('skip');if(k){var r=k.getBoundingClientRect();if(r.width>0&&r.height>0)tap(k)}if(!locked()&&++cnt>3)clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},14000);setTimeout(function(){if(locked()){var e=d.querySelector('#bellTap,[aria-label*=bell i],[id*=bell i],[class*=bell i],#tap,.ring')||d.elementFromPoint(innerWidth/2,innerHeight/2);[0,800,1600].forEach(function(t){setTimeout(function(){e&&tap(e)},t)})}},4500);next();return 'seq'})()}
+function locked(){return D.body.classList.contains('lock')||(getComputedStyle(D.body).overflow=='hidden'&&D.documentElement.scrollHeight<=innerHeight+4)}
+function post(m){try{parent.postMessage({vyv:m},'*')}catch(e){}}
+var stop=false;if(!pv)['touchstart','wheel','mousedown','keydown'].forEach(function(e){addEventListener(e,function(ev){if(ev.isTrusted)stop=true},{passive:true})});
+function scroller(){var y=scrollY,l=0,sp=pv?42:72;function st(t){if(stop)return;if(!l)l=t;var d=Math.min(.05,(t-l)/1000);l=t;var mx=D.documentElement.scrollHeight-innerHeight;if(y>=mx-2){if(pv){setTimeout(function(){y=0;scrollTo(0,0);l=0;requestAnimationFrame(st)},2500)}else post('end');return}y+=sp*d;scrollTo({top:y,behavior:'instant'});requestAnimationFrame(st)}requestAnimationFrame(st)}
+function go(){try{openIt()}catch(e){}var n=0,iv=setInterval(function(){n++;if(!locked()){clearInterval(iv);post('opened');setTimeout(scroller,pv?1800:2600)}else if(n>45)clearInterval(iv)},400)}
+if(D.readyState==='complete')setTimeout(go,pv?700:600);else addEventListener('load',function(){setTimeout(go,pv?700:600)});
+})();</script></body>
+</html>
