@@ -124,7 +124,7 @@ var side="g",lang="hi",cur="All",VOL=.8,LASTV=.8,tmr=null,curCard=null,dUrl="";
 function wa(m){return"https://wa.me/"+WA+"?text="+encodeURIComponent(m)}
 var C=CARDS.map(function(c){c.m=Math.round(c.p*1.7/50)*50-1;return c});
 function off(c){return Math.round((1-c.p/c.m)*100)}
-function thumb(c){return"thumbs/"+c.id+".jpg"}
+function thumb(c){return""+c.id+".jpg"}
 function L(){return LN.filter(function(l){return l[0]==lang})[0]}function S(){return SD.filter(function(s){return s[0]==side})[0]}
 function sideOf(c){return c.s?SD.filter(function(s){return s[0]==c.s})[0][3]:"Groom + Bride (दोनों पक्ष)"}
 function langOf(c){return LN.filter(function(l){return l[0]==c.l})[0]}
