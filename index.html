@@ -124,7 +124,7 @@ var side="g",lang="hi",cur="All",VOL=.8,LASTV=.8,tmr=null,curCard=null,dUrl="";
 function wa(m){return"https://wa.me/"+WA+"?text="+encodeURIComponent(m)}
 var C=CARDS.map(function(c){c.m=Math.round(c.p*1.7/50)*50-1;return c});
 function off(c){return Math.round((1-c.p/c.m)*100)}
-function thumb(c){return"thumbs/"+c.id+".jpg"}
+function thumb(c){return""+c.id+".jpg"}
 function L(){return LN.filter(function(l){return l[0]==lang})[0]}function S(){return SD.filter(function(s){return s[0]==side})[0]}
 function sideOf(c){return c.s?SD.filter(function(s){return s[0]==c.s})[0][3]:"Groom + Bride (दोनों पक्ष)"}
 function langOf(c){return LN.filter(function(l){return l[0]==c.l})[0]}
@@ -136,7 +136,7 @@ $("offer").innerHTML=OFFER[0]+'<span class="hn">'+OFFER[1]+'</span>';
 $("mq").innerHTML=["Wedding · विवाह","Haldi · हल्दी","Mehendi · मेहंदी","Sangeet · संगीत","3D Invitations · 3D कार्ड","Hindi · हिंदी","English · अंग्रेज़ी","Maithili · मैथिली","WhatsApp Ready · WhatsApp पर तैयार"].map(function(x){return"<span>✦ "+x+"</span>"}).join("").repeat(2);
 $("rf").innerHTML=[1,2,3,4,5,6].map(function(i){return'<img src="'+TH["ref"+i]+'" alt="" loading="lazy">'}).join("");
 /* ---- live preview (हल्का-हल्का अपने आप चलता कार्ड) ---- */
-function mkLive(host,id){var f=ex("iframe");f.className="lv";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.setAttribute("title","");var w=host.clientWidth||200,h=host.clientHeight||280,k=w/390;f.style.width="390px";f.style.height=Math.round(h/k)+"px";f.style.transform="scale("+k+")";f.onload=function(){setTimeout(function(){f.classList.add("on")},500)};f.src="cards/"+id+".html?auto=pv";host.appendChild(f);return f}
+function mkLive(host,id){var f=ex("iframe");f.className="lv";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.setAttribute("title","");var w=host.clientWidth||200,h=host.clientHeight||280,k=w/390;f.style.width="390px";f.style.height=Math.round(h/k)+"px";f.style.transform="scale("+k+")";f.onload=function(){setTimeout(function(){f.classList.add("on")},500)};f.src=""+id+".html?auto=pv";host.appendChild(f);return f}
 var live=[],MAXL=matchMedia("(hover:none)").matches?1:2;
 function clearLive(){live.forEach(function(o){o.f.remove()});live=[]}
 function liveTick(){if(document.hidden||$("dv").classList.contains("on")){clearLive();return}var vh=innerHeight,els=[].slice.call(document.querySelectorAll("#gr .cd")).map(function(el){var r=el.getBoundingClientRect(),v=Math.min(r.bottom,vh)-Math.max(r.top,0);return{el:el,v:v/r.height,d:Math.abs((r.top+r.bottom)/2-vh/2)}}).filter(function(o){return o.v*(o.el.offsetHeight||1)>Math.min(o.el.offsetHeight,vh)*.65}).sort(function(a,b){return a.d-b.d}).slice(0,MAXL).map(function(o){return o.el});
@@ -171,7 +171,7 @@ function msgFor(c,extra){var e=extra||{};return"🪔 *नया ऑर्डर 
 function setVol(v){VOL=v;if(v>0)LASTV=v;$("dvol").value=Math.round(v*100);$("dsnd").textContent=v>0?"🔊":"🔇";try{$("df").contentWindow.postMessage({vyv:"vol",v:v},"*")}catch(e){}}
 function openCard(c){curCard=c;clearLive();clearTimeout(tmr);$("ps").classList.remove("on");$("dpr").style.display="none";
 $("dt").textContent=c.t+" · "+c.h;$("dp").textContent="📁 "+c.id;
-$("df").src="cards/"+c.id+".html?auto=1&vol="+VOL;var v=$("dv");v.style.display="flex";void v.offsetWidth;v.classList.add("on");document.body.style.overflow="hidden";history.replaceState(null,"","#"+c.id);
+$("df").src=""+c.id+".html?auto=1&vol="+VOL;var v=$("dv");v.style.display="flex";void v.offsetWidth;v.classList.add("on");document.body.style.overflow="hidden";history.replaceState(null,"","#"+c.id);
 tmr=setTimeout(function(){$("dpr").style.display="inline-flex"},7000)}
 function closeCard(){clearTimeout(tmr);var v=$("dv");v.classList.remove("on");$("ps").classList.remove("on");history.replaceState(null,"",location.pathname);setTimeout(function(){v.style.display="none";$("df").src="about:blank";document.body.style.overflow=""},550)}
 function openSheet(){var c=curCard;if(!c)return;$("pn").textContent=c.t+" · "+c.h;$("pid").textContent="📁 "+c.id+" · "+langOf(c)[1]+" · "+sideOf(c);$("pp").textContent="₹"+c.p;$("pm").textContent="₹"+c.m;$("po").textContent=off(c)+"% OFF";$("dpr").style.display="inline-flex";$("ps").classList.add("on")}
